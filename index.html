@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Participant Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Workshop Participant Registration</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </header>
+
+        <main>
+            <section class="registration-section">
+                <h2>Register for Workshop</h2>
+                <form id="registration-form" class="registration-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="full-name" required>
+                        <span class="error-message" id="full-name-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workshop-type">Workshop Type</label>
+                        <select id="workshop-type" name="workshop-type" required>
+                            <option value="">Select Workshop Type</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                        </select>
+                        <span class="error-message" id="workshop-type-error"></span>
+                    </div>
+
+                    <fieldset class="form-group">
+                        <legend>Experience Level</legend>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="experience-level" value="Beginner">
+                                <span>Beginner</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="experience-level" value="Intermediate">
+                                <span>Intermediate</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="experience-level" value="Advanced">
+                                <span>Advanced</span>
+                            </label>
+                        </div>
+                        <span class="error-message" id="experience-level-error"></span>
+                    </fieldset>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreement" name="agreement" required>
+                            <span>I agree to the Code of Conduct</span>
+                        </label>
+                        <span class="error-message" id="agreement-error"></span>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="submit-btn">Register</button>
+                </form>
+            </section>
+
+            <section class="participants-section">
+                <div class="section-header">
+                    <h2>Registered Participants</h2>
+                    <div class="filter-group">
+                        <label for="workshop-filter">Filter by Workshop:</label>
+                        <select id="workshop-filter" class="filter-select">
+                            <option value="all">All</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="empty-state" class="empty-state">
+                    <p>No participants registered yet</p>
+                </div>
+
+                <div id="participants-list" class="participants-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="confirmation-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Confirm Removal</h3>
+            <p>Are you sure you want to remove this participant?</p>
+            <div class="modal-buttons">
+                <button id="confirm-remove" class="btn btn-danger">Yes, Remove</button>
+                <button id="cancel-remove" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
